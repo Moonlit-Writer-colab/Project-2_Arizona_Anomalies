@@ -1,0 +1,130 @@
+city,year,Last freeze of winter_date,First 100°F day_date,Last 100°F day_date,First freeze of next winter_date,Last freeze of winter_status,First 100°F day_status,Last 100°F day_status,First freeze of next winter_status
+Flagstaff,1982,1982-06-09,NA,NA,1982-09-28,observed,no event,no event,observed
+Flagstaff,1983,1983-06-13,NA,NA,1983-10-04,observed,no event,no event,observed
+Flagstaff,1984,1984-06-09,NA,NA,1984-09-29,observed,no event,no event,observed
+Flagstaff,1985,1985-06-04,NA,NA,1985-09-12,observed,no event,no event,observed
+Flagstaff,1986,1986-05-19,NA,NA,1986-09-11,observed,no event,no event,observed
+Flagstaff,1987,1987-05-30,NA,NA,1987-09-14,observed,no event,no event,observed
+Flagstaff,1988,1988-06-11,NA,NA,1988-09-13,observed,no event,no event,observed
+Flagstaff,1989,1989-06-01,NA,NA,1989-09-15,observed,no event,no event,observed
+Flagstaff,1990,1990-06-17,NA,NA,1990-09-29,observed,no event,no event,observed
+Flagstaff,1991,1991-06-27,NA,NA,1991-10-05,observed,no event,no event,observed
+Flagstaff,1992,1992-05-25,NA,NA,1992-10-05,observed,no event,no event,observed
+Flagstaff,1993,1993-06-09,NA,NA,1993-09-14,observed,no event,no event,observed
+Flagstaff,1994,1994-06-01,NA,NA,1994-09-15,missing readings nearby,no event (readings missing),no event (readings missing),observed
+Flagstaff,1995,1995-06-21,NA,NA,1995-09-30,observed,no event (readings missing),no event (readings missing),missing readings nearby
+Flagstaff,1996,1996-06-01,NA,NA,1996-09-20,observed,no event (readings missing),no event (readings missing),observed
+Flagstaff,1997,1997-06-16,NA,NA,1997-09-22,observed,no event,no event,observed
+Flagstaff,1998,1998-06-18,NA,NA,1998-09-27,observed,no event,no event,observed
+Flagstaff,1999,1999-06-11,NA,NA,1999-09-04,observed,no event,no event,observed
+Flagstaff,2000,2000-06-11,NA,NA,2000-09-25,observed,no event,no event,observed
+Flagstaff,2001,2001-06-15,NA,NA,2001-09-09,observed,no event,no event,observed
+Flagstaff,2002,2002-05-25,NA,NA,2002-10-03,observed,no event,no event,observed
+Flagstaff,2003,2003-05-12,NA,NA,2003-10-04,observed,no event,no event,observed
+Flagstaff,2004,2004-06-11,NA,NA,2004-09-05,observed,no event,no event,observed
+Flagstaff,2005,2005-06-29,NA,NA,2005-09-15,observed,no event,no event,observed
+Flagstaff,2006,2006-05-31,NA,NA,2006-09-17,observed,no event,no event,observed
+Flagstaff,2007,2007-06-08,NA,NA,2007-09-18,observed,no event,no event,observed
+Flagstaff,2008,2008-06-13,NA,NA,2008-10-06,observed,no event,no event,observed
+Flagstaff,2009,2009-04-30,NA,NA,2009-10-01,observed,no event,no event,observed
+Flagstaff,2010,2010-05-30,NA,NA,2010-10-08,observed,no event,no event,observed
+Flagstaff,2011,2011-06-20,NA,NA,2011-10-07,observed,no event (readings missing),no event (readings missing),observed
+Flagstaff,2012,2012-05-29,NA,NA,2012-10-07,observed,no event,no event,observed
+Flagstaff,2013,2013-05-24,NA,NA,2013-09-23,observed,no event,no event,observed
+Flagstaff,2014,2014-05-24,NA,NA,2014-09-29,observed,no event,no event,observed
+Flagstaff,2015,2015-06-04,NA,NA,2015-10-03,observed,no event,no event,observed
+Flagstaff,2016,2016-05-31,NA,NA,2016-09-15,observed,no event,no event,observed
+Flagstaff,2017,2017-05-21,NA,NA,2017-09-23,observed,no event,no event,observed
+Flagstaff,2018,2018-05-27,NA,NA,2018-10-07,observed,no event,no event,observed
+Flagstaff,2019,2019-06-01,NA,NA,2019-09-22,observed,no event,no event,observed
+Flagstaff,2020,2020-06-10,NA,NA,2020-09-10,observed,no event,no event,observed
+Flagstaff,2021,2021-05-25,NA,NA,2021-09-30,observed,no event,no event,observed
+Flagstaff,2022,2022-06-20,NA,NA,2022-10-13,observed,no event,no event,observed
+Flagstaff,2023,2023-06-24,NA,NA,2023-10-03,observed,no event,no event,observed
+Flagstaff,2024,2024-05-22,NA,NA,2024-10-18,observed,no event,no event,observed
+Tucson,1982,1982-03-06,1982-06-10,1982-09-24,1982-12-03,observed,observed,observed,observed
+Tucson,1983,1983-01-22,1983-05-23,1983-09-09,1983-11-27,observed,observed,observed,observed
+Tucson,1984,1984-02-27,1984-05-09,1984-09-14,1984-11-26,observed,observed,observed,observed
+Tucson,1985,1985-03-04,1985-06-06,1985-09-15,1985-11-15,observed,observed,observed,observed
+Tucson,1986,1986-02-11,1986-05-19,1986-09-18,1986-12-01,observed,observed,observed,observed
+Tucson,1987,1987-02-28,1987-06-02,1987-10-07,1987-11-26,observed,observed,observed,observed
+Tucson,1988,1988-03-13,1988-05-11,1988-09-17,1988-11-19,observed,observed,observed,observed
+Tucson,1989,1989-03-05,1989-04-19,1989-09-30,1989-11-28,observed,observed,observed,observed
+Tucson,1990,1990-03-15,1990-05-23,1990-09-13,1990-11-28,observed,observed,observed,observed
+Tucson,1991,1991-01-31,1991-05-25,1991-10-16,1991-12-02,observed,observed,observed,observed
+Tucson,1992,1992-01-17,1992-04-27,1992-09-28,1992-11-21,observed,observed,observed,observed
+Tucson,1993,1993-01-04,1993-05-11,1993-10-03,1993-11-26,observed,observed,observed,observed
+Tucson,1994,1994-02-01,1994-05-15,1994-09-29,1994-11-20,observed,observed,observed,observed
+Tucson,1995,1995-03-26,1995-05-21,1995-09-13,1995-12-23,observed,observed,observed,observed
+Tucson,1996,1996-01-25,1996-05-11,1996-10-09,1996-11-30,observed,observed,observed,observed
+Tucson,1997,1997-02-22,1997-05-29,1997-10-01,1997-12-11,observed,observed,observed,observed
+Tucson,1998,1998-03-01,1998-06-02,1998-09-19,1998-12-07,observed,observed,observed,observed
+Tucson,1999,1999-02-11,1999-05-28,1999-10-05,1999-11-23,observed,observed,observed,observed
+Tucson,2000,2000-01-09,2000-05-14,2000-09-30,2000-11-18,observed,observed,observed,observed
+Tucson,2001,2001-02-16,2001-05-08,2001-09-28,2001-11-27,observed,observed,observed,observed
+Tucson,2002,2002-03-03,2002-05-13,2002-09-22,2002-12-19,observed,observed,observed,observed
+Tucson,2003,2003-02-10,2003-05-17,2003-09-29,2003-11-23,observed,observed,observed,observed
+Tucson,2004,2004-02-14,2004-06-01,2004-09-13,2004-11-30,observed,observed,observed,observed
+Tucson,2005,2005-01-13,2005-05-20,2005-09-27,2005-11-28,observed,observed,observed,observed
+Tucson,2006,2006-03-13,2006-05-21,2006-09-01,2006-11-30,observed,observed,observed,observed
+Tucson,2007,2007-03-03,2007-05-11,2007-09-14,2007-12-15,observed,observed,observed,observed
+Tucson,2008,2008-02-07,2008-05-19,2008-09-24,2008-12-21,observed,observed,observed,observed
+Tucson,2009,2009-02-14,2009-05-07,2009-09-29,2009-12-04,observed,observed,observed,observed
+Tucson,2010,2009-12-27,2010-05-28,2010-10-02,2010-11-26,missing readings nearby,missing readings nearby,observed,observed
+Tucson,2011,2011-02-28,2011-05-27,2011-09-23,2011-12-05,observed,observed,observed,observed
+Tucson,2012,2012-03-03,2012-04-22,2012-09-23,2012-12-11,observed,observed,observed,observed
+Tucson,2013,2013-02-28,2013-06-01,2013-09-20,2013-12-10,observed,observed,observed,observed
+Tucson,2014,2014-01-06,2014-05-16,2014-09-12,2014-12-24,observed,observed,observed,observed
+Tucson,2015,2015-01-04,2015-05-30,2015-10-01,2015-11-29,observed,observed,observed,observed
+Tucson,2016,2016-02-05,2016-06-02,2016-09-18,2016-11-30,observed,observed,observed,observed
+Tucson,2017,2017-01-29,2017-05-04,2017-09-13,2017-12-22,observed,observed,observed,observed
+Tucson,2018,2018-01-23,2018-05-06,2018-09-18,2018-12-29,observed,observed,observed,observed
+Tucson,2019,2019-02-24,2019-06-09,2019-09-13,2019-10-31,observed,observed,observed,observed
+Tucson,2020,2020-02-06,2020-04-29,2020-10-16,2020-10-27,observed,observed,observed,observed
+Tucson,2021,2021-03-01,2021-05-13,2021-09-16,2021-12-18,observed,observed,observed,observed
+Tucson,2022,2022-02-18,2022-04-26,2022-09-25,2022-12-14,observed,observed,observed,observed
+Tucson,2023,2023-04-05,2023-04-30,2023-10-20,2024-01-08,observed,observed,observed,observed
+Tucson,2024,2024-01-12,2024-05-27,2024-10-13,NA,observed,observed,observed,not yet observed
+Phoenix,1982,NA,1982-05-18,1982-09-26,NA,not yet observed,observed,observed,no event
+Phoenix,1983,NA,1983-05-22,1983-09-22,NA,no event,observed,observed,no event
+Phoenix,1984,NA,1984-04-16,1984-09-21,1985-02-01,no event,observed,observed,observed
+Phoenix,1985,1985-02-05,1985-04-14,1985-09-17,NA,observed,observed,observed,no event
+Phoenix,1986,NA,1986-05-02,1986-09-09,1987-01-17,no event,observed,observed,observed
+Phoenix,1987,1987-01-19,1987-04-16,1987-10-08,1987-12-25,observed,observed,observed,observed
+Phoenix,1988,1987-12-27,1988-03-26,1988-10-06,1988-12-27,observed,observed,observed,observed
+Phoenix,1989,1988-12-30,1989-04-06,1989-10-13,1990-02-15,observed,observed,observed,observed
+Phoenix,1990,1990-02-16,1990-04-15,1990-09-25,1990-12-23,observed,observed,observed,observed
+Phoenix,1991,1990-12-26,1991-05-08,1991-10-18,NA,observed,observed,observed,no event
+Phoenix,1992,NA,1992-04-25,1992-10-12,NA,no event,observed,observed,no event
+Phoenix,1993,NA,1993-05-10,1993-10-05,NA,no event,observed,observed,no event
+Phoenix,1994,NA,1994-04-16,1994-09-28,NA,no event,observed,observed,no event
+Phoenix,1995,NA,1995-05-31,1995-10-11,NA,no event,observed,observed,no event
+Phoenix,1996,NA,1996-04-26,1996-10-12,NA,no event,observed,observed,no event
+Phoenix,1997,NA,1997-05-05,1997-10-06,NA,no event,observed,observed,no event
+Phoenix,1998,NA,1998-06-02,1998-09-19,1998-12-24,no event,observed,observed,observed
+Phoenix,1999,1998-12-24,1999-05-21,1999-10-13,2000-01-03,observed,observed,observed,observed
+Phoenix,2000,2000-01-03,2000-04-26,2000-10-02,NA,observed,observed,observed,no event
+Phoenix,2001,NA,2001-04-25,2001-09-30,NA,no event,observed,observed,no event
+Phoenix,2002,NA,2002-04-14,2002-09-27,NA,no event,observed,observed,no event
+Phoenix,2003,NA,2003-05-16,2003-10-23,2003-12-28,no event,observed,observed,observed
+Phoenix,2004,2003-12-29,2004-05-03,2004-09-28,NA,observed,observed,observed,no event
+Phoenix,2005,NA,2005-05-15,2005-10-07,NA,no event,observed,observed,no event
+Phoenix,2006,NA,2006-05-11,2006-10-05,2007-01-14,no event,observed,observed,observed
+Phoenix,2007,2007-01-15,2007-04-28,2007-09-21,NA,observed,observed,observed,no event
+Phoenix,2008,NA,2008-05-18,2008-10-02,NA,no event,observed,observed,no event
+Phoenix,2009,NA,2009-04-21,2009-10-18,NA,no event,observed,observed,no event
+Phoenix,2010,NA,2010-05-21,2010-10-14,2010-12-31,no event,observed,observed,observed
+Phoenix,2011,2011-02-04,2011-04-01,2011-10-03,NA,observed,observed,observed,no event
+Phoenix,2012,NA,2012-04-21,2012-10-04,2013-01-12,no event,observed,observed,observed
+Phoenix,2013,2013-01-15,2013-04-28,2013-09-21,NA,observed,observed,observed,no event
+Phoenix,2014,NA,2014-05-03,2014-09-26,2015-01-02,no event,observed,observed,observed
+Phoenix,2015,2015-01-02,2015-05-01,2015-10-14,NA,observed,observed,observed,no event
+Phoenix,2016,NA,2016-05-04,2016-10-27,NA,no event,observed,observed,no event
+Phoenix,2017,NA,2017-05-03,2017-09-19,NA,no event,observed,observed,no event
+Phoenix,2018,NA,2018-04-10,2018-09-29,2019-01-02,no event,observed,observed,observed
+Phoenix,2019,2019-01-02,2019-04-26,2019-09-19,NA,observed,observed,observed,no event
+Phoenix,2020,NA,2020-04-26,2020-10-16,NA,no event,observed,observed,no event
+Phoenix,2021,NA,2021-05-05,2021-09-23,NA,no event,observed,observed,no event
+Phoenix,2022,NA,2022-05-07,2022-09-29,NA,no event,observed,observed,no event
+Phoenix,2023,NA,2023-04-30,2023-10-21,NA,no event,observed,observed,no event
+Phoenix,2024,NA,2024-04-21,2024-10-26,NA,no event,observed,observed,not yet observed

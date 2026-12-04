@@ -1,0 +1,4 @@
+station_id,latitude,longitude,elevation_m,state,noaa_name,source,retrieved
+USW00003103,35.1442,-111.6664,2133.3,AZ,FLAGSTAFF AP,https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt,2026-12-04
+USW00023160,32.1317,-110.9564,777.5,AZ,TUCSON INTL AP,https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt,2026-12-04
+USW00023183,33.4278,-112.0036,339.2,AZ,PHOENIX AP,https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt,2026-12-04
