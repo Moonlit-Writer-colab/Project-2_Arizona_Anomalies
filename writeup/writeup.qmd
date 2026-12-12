@@ -1,0 +1,227 @@
+---
+title: "Arizona Anomalies"
+subtitle: "Hot Days, Freeze Nights, and the Windows Between Them: Tucson, Phoenix and Flagstaff"
+author: "Group 6 - Arizona Anomalies: Sanjana Sudulaganti, Tanusree Edibilli and Stephanie Wu"
+date: today
+format:
+  html:
+    toc: true
+editor: visual
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Run from the project folder so the file paths inside the scripts work
+if (!file.exists("data/arizona_weather.csv")) knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+## Introduction
+
+Many decisions in Arizona depend on dates, not on yearly averages. The University of Arizona Cooperative Extension tells Pima County gardeners to watch for the last frost and to plant early enough to beat the heat of June (University of Arizona Cooperative Extension). The last freeze in spring and the first 100°F day mark the edges of a mild planting window. The last 100°F day and the first freeze mark a second window in fall. Two years can share an average temperature but have very different event dates, so a yearly average cannot show either window.
+
+Our question is: **from 1982 to 2024, how did the start, end, and length of the hot season (days with a high of 100°F or more) and the freeze season (nights with a low of 32°F or less) change in Tucson, Phoenix, and Flagstaff? Do the spring and fall windows between the two seasons grow, shrink, or shift together?** Tucson is our lead example because we live here. Phoenix is shaped mostly by heat and Flagstaff mostly by cold. Drawing the same charts for all three cities shows whether a change is shared across Arizona or local to one place.
+
+We use daily weather records from NOAA's Global Historical Climatology Network - Daily (GHCN-Daily) (Menne et al., 2012; NOAA NCEI). We downloaded them on November 6, 2026, in degrees Fahrenheit. The cleaned file has `r format(nrow(weather), big.mark = ",")` rows. Each row is one day at one of `r n_distinct(weather$city)` airport stations, from `r first_year` to `r last_year`. We use six variables:
+
+| Variable | Description |
+|:---------|:------------|
+| `station_name` | Name of the weather station (Tucson, Phoenix or Flagstaff airport) |
+| `date` | Date of the observation |
+| `tmax_f` | Highest temperature of the day, in °F |
+| `tmin_f` | Lowest temperature of the day, in °F |
+| `year` | Calendar year of the date |
+| `month` | Month of the date (1 to 12) |
+
+Days with no reading stay as `NA`. There are `r sum(is.na(weather$tmax_f))` missing highs and `r sum(is.na(weather$tmin_f))` missing lows, and most of them are at Flagstaff. We left out Yuma because its record ends in June 1996, which is too short to study change over time. The full data dictionary is in `data/README.md`.
+
+## Approach and justification
+
+All of our code is in the `scripts/` folder. This document loads three of the scripts and shows their results.
+
+```{r}
+#| label: load
+library(tidyverse)
+source("scripts/02_events.R")           # event dates, season lengths and trends
+source("scripts/03_season_calendar.R")  # plot_season_calendar()
+source("scripts/04_event_trends.R")     # plot_event_trends() and trend_table()
+
+# Round halves up (R rounds 0.5 to the nearest even number)
+r0 <- function(x) floor(x + 0.5)
+# Show a number with its sign, for example +3.8
+fmt <- function(x) sprintf("%+.1f", x)
+
+# Hot days per year in Tucson (used to check our data against the National Weather Service)
+tucson_hot <- weather |>
+  filter(city == "Tucson") |>
+  group_by(year) |>
+  summarise(hot_days = sum(hot, na.rm = TRUE))
+```
+
+**Definitions.** A *hot day* has a high of 100°F or more. The National Weather Service in Tucson publishes yearly counts of these days (National Weather Service, Tucson). As a check, the most 100°F days in one Tucson year in our file is `r max(tucson_hot$hot_days)` in `r tucson_hot$year[which.max(tucson_hot$hot_days)]`, which matches the National Weather Service record of 112 days in 2024. A *freeze night* has a low of 32°F or less, the freezing point of water (National Weather Service). This is a simpler rule than the official definition of a freeze. A *winter* runs from July 1 to June 30. We need this because the first freeze in Tucson sometimes comes in January, and a calendar year would cut that winter in two.
+
+**Events and windows.** For each city and year, we find the first and last hot day. For each city and winter, we find the first and last freeze night. We then measure the hot season and the freeze season in days, from the first to the last event. The *spring window* is the number of days between the last freeze and the first hot day. The *fall window* is the number of days between the last hot day and the first freeze. We compare the early years (1982-1991) with the recent years (2015-2024) using medians, because one unusual year does not pull a median. We also fit a straight line to each event date and report the change in days per decade with a 95% interval. If the interval includes zero, the data cannot rule out no change.
+
+**Missing readings.** If a reading is missing before a first event, or after a last event, the real date could be different. We mark these years as hollow dots and also compare the trends without them.
+
+**Which charts, and why.** The main chart is a *season calendar*. Each row is a year and each tile is a day, so the reader sees the whole record without any averaging. We draw the three cities side by side with the same axes, so the panels can be compared directly. Orange is heat, blue is cold, gray is everything else, and missing days stay blank. A calendar cannot show how big a shift is, so our supporting chart has one panel for each event, with the trend and its confidence band. These choices follow ideas from this course: small multiples for comparison, direct labels, careful color, and showing uncertainty. Our new skill is the `ggtext` package (Wilke & Wiernik), which was not taught in class. We use it to color the words "hot day" and "freeze night" in the subtitle so that the subtitle is the legend, and to label the lines and windows directly on the chart.
+
+## Results
+
+### The season calendar
+
+```{r}
+#| label: calendar
+#| fig-width: 15
+#| fig-height: 9
+#| out-width: "100%"
+plot_season_calendar()
+```
+
+Flagstaff has no 100°F days at all: there were `r sum(weather$hot[weather$city == "Flagstaff"], na.rm = TRUE)` in all `r last_year - first_year + 1` years. Phoenix is the opposite. It has a solid orange block in summer and very few freeze nights. Tucson has both, and it is the only city with all four events, so only Tucson has a spring window and a fall window.
+
+```{r}
+#| label: counts
+# Average hot days and freeze nights per year, early vs recent
+counts <- weather |>
+  group_by(city, year) |>
+  summarise(hot_days = sum(hot, na.rm = TRUE),
+            freeze_nights = sum(freeze, na.rm = TRUE), .groups = "drop") |>
+  mutate(period = case_when(year <= 1991 ~ "early", year >= 2015 ~ "recent")) |>
+  filter(!is.na(period)) |>
+  group_by(city, period) |>
+  summarise(across(c(hot_days, freeze_nights), mean), .groups = "drop")
+
+# Look up one number, for example cnt("Tucson", "recent", "hot_days")
+cnt <- function(ct, per, col) r0(counts[[col]][counts$city == ct & counts$period == per])
+```
+
+In Tucson, the average year had `r cnt("Tucson", "early", "hot_days")` hot days in 1982-1991 and `r cnt("Tucson", "recent", "hot_days")` in 2015-2024. Freeze nights went from `r cnt("Tucson", "early", "freeze_nights")` to `r cnt("Tucson", "recent", "freeze_nights")` a year. Phoenix went from `r cnt("Phoenix", "early", "hot_days")` to `r cnt("Phoenix", "recent", "hot_days")` hot days a year.
+
+### How much did the key dates move?
+
+```{r}
+#| label: trends
+#| fig-width: 13
+#| fig-height: 9
+#| out-width: "100%"
+plot_event_trends()
+```
+
+```{r}
+#| label: trend-values
+tt <- trend_table()
+# Event trends whose 95% interval stays away from zero
+clear <- tt |> filter(lo > 0 | hi < 0)
+# Look up one trend, for example tr("Tucson", "First freeze of next winter", "slope")
+tr <- function(ct, ev, col) tt[[col]][tt$city == ct & tt$event == ev]
+```
+
+Of the `r nrow(tt)` event trends, `r nrow(clear)` have a 95% interval that stays away from zero: `r paste(clear$city, str_to_lower(clear$event), sep = ": ", collapse = "; ")`. The other `r nrow(tt) - nrow(clear)` have an interval that includes zero, so the data cannot rule out no change. Tucson's first freeze moves by `r fmt(tr("Tucson", "First freeze of next winter", "slope"))` days per decade (95% interval `r fmt(tr("Tucson", "First freeze of next winter", "lo"))` to `r fmt(tr("Tucson", "First freeze of next winter", "hi"))`), and Flagstaff's by `r fmt(tr("Flagstaff", "First freeze of next winter", "slope"))` days per decade (interval `r fmt(tr("Flagstaff", "First freeze of next winter", "lo"))` to `r fmt(tr("Flagstaff", "First freeze of next winter", "hi"))`). A positive number means later in the year. For comparison, Tucson's last freeze moves by `r fmt(tr("Tucson", "Last freeze of winter", "slope"))` days per decade (interval `r fmt(tr("Tucson", "Last freeze of winter", "lo"))` to `r fmt(tr("Tucson", "Last freeze of winter", "hi"))`).
+
+```{r}
+#| label: trend-table
+# Slopes in days per decade, with and without the years that have missing readings nearby
+tt |>
+  transmute(City = city, Event = event, Years = n,
+            `Days per decade` = round(slope, 1),
+            `95% low` = round(lo, 1), `95% high` = round(hi, 1),
+            `Without flagged years` = round(slope_unflagged, 1)) |>
+  knitr::kable()
+```
+
+The last column is the same slope after we drop the flagged years. The largest difference between the two slopes in any row is `r round(max(abs(tt$slope - tt$slope_unflagged), na.rm = TRUE), 1)` days per decade.
+
+### Season and window lengths
+
+```{r}
+#| label: lengths
+# Early vs recent medians and the trend in days per decade (measures with 35 or more years)
+len <- lengths_long |>
+  filter(!is.na(days)) |>
+  group_by(city, measure) |>
+  filter(n() >= 35) |>
+  summarise(early  = r0(median(days[year <= 1991])),
+            recent = r0(median(days[year >= 2015])),
+            fit    = list(lm(days ~ year)), .groups = "drop") |>
+  mutate(change = recent - early,
+         slope  = map_dbl(fit, \(m) 10 * coef(m)[[2]]),
+         lo     = map_dbl(fit, \(m) 10 * confint(m)[2, 1]),
+         hi     = map_dbl(fit, \(m) 10 * confint(m)[2, 2]))
+
+len |>
+  transmute(Measure = paste(city, str_to_lower(measure)),
+            `1982-91 median` = early, `2015-24 median` = recent, Change = change,
+            `Trend per decade (95% range)` = sprintf("%+.1f (%+.1f to %+.1f)", slope, lo, hi)) |>
+  knitr::kable()
+
+# Look up one number, for example ln("Tucson", "Freeze season", "change")
+ln <- function(ct, ms, col) len[[col]][len$city == ct & len$measure == ms]
+```
+
+Tucson's median freeze season went from `r ln("Tucson", "Freeze season", "early")` to `r ln("Tucson", "Freeze season", "recent")` days, a change of `r ln("Tucson", "Freeze season", "change")` days, or about `r round(abs(ln("Tucson", "Freeze season", "change")) / 7)` weeks. Its hot season went from `r ln("Tucson", "Hot season", "early")` to `r ln("Tucson", "Hot season", "recent")` days. The fall window went from `r ln("Tucson", "Fall window", "early")` to `r ln("Tucson", "Fall window", "recent")` days, and the spring window changed by `r ln("Tucson", "Spring window", "change")` days. Phoenix's hot season changed by `r ln("Phoenix", "Hot season", "change")` days, and Flagstaff's freeze season by `r ln("Flagstaff", "Freeze season", "change")` days. Of the `r nrow(len)` length trends, `r sum(len$lo > 0 | len$hi < 0)` have an interval that stays away from zero.
+
+### Do nearby cutoffs change the answer?
+
+```{r}
+#| label: cutoffs
+# Run scripts/02_events.R again with other cutoffs and keep the trend table
+trends_at <- function(hot_f, freeze_f) {
+  code <- readLines("scripts/02_events.R")
+  code <- sub("^HOT_F +<- [0-9]+", paste0("HOT_F <- ", hot_f), code)
+  code <- sub("^FREEZE_F +<- [0-9]+", paste0("FREEZE_F <- ", freeze_f), code)
+  env <- new.env()
+  eval(parse(text = code), env)
+  env$event_trends() |> mutate(cutoffs = paste0(hot_f, "/", freeze_f, "°F"))
+}
+
+sens <- map2_dfr(c(100, 105, 95, 100), c(32, 32, 32, 28), trends_at) |>
+  filter(!is.na(slope))
+
+# Each cell is days per decade with the 95% interval
+sens |>
+  mutate(text = sprintf("%+.1f (%+.1f to %+.1f)", slope, lo, hi)) |>
+  select(City = city, Event = event, cutoffs, text) |>
+  pivot_wider(names_from = cutoffs, values_from = text) |>
+  arrange(Event, City) |>
+  knitr::kable()
+
+# Look up one number, for example sn("Tucson", "Last 100°F day", "95/32°F", "slope")
+sn <- function(ct, ev, cut, col) sens[[col]][sens$city == ct & sens$event == ev & sens$cutoffs == cut]
+```
+
+The first column is our main choice (100°F and 32°F). With a 105°F cutoff, Tucson's last hot day moves by `r fmt(sn("Tucson", "Last 100°F day", "105/32°F", "slope"))` days per decade (interval `r fmt(sn("Tucson", "Last 100°F day", "105/32°F", "lo"))` to `r fmt(sn("Tucson", "Last 100°F day", "105/32°F", "hi"))`). With a 95°F cutoff it moves by `r fmt(sn("Tucson", "Last 100°F day", "95/32°F", "slope"))` days per decade (interval `r fmt(sn("Tucson", "Last 100°F day", "95/32°F", "lo"))` to `r fmt(sn("Tucson", "Last 100°F day", "95/32°F", "hi"))`). With a 28°F cutoff, Tucson's first freeze moves by `r fmt(sn("Tucson", "First freeze of next winter", "100/28°F", "slope"))` days per decade (interval `r fmt(sn("Tucson", "First freeze of next winter", "100/28°F", "lo"))` to `r fmt(sn("Tucson", "First freeze of next winter", "100/28°F", "hi"))`), compared with `r fmt(tr("Tucson", "First freeze of next winter", "slope"))` at 32°F.
+
+## Discussion
+
+Our results show a careful story. In Tucson, the average year went from `r cnt("Tucson", "early", "hot_days")` to `r cnt("Tucson", "recent", "hot_days")` hot days and from `r cnt("Tucson", "early", "freeze_nights")` to `r cnt("Tucson", "recent", "freeze_nights")` freeze nights. The median freeze season is `r abs(ln("Tucson", "Freeze season", "change"))` days shorter, and the first freeze of the winter moves by `r fmt(tr("Tucson", "First freeze of next winter", "slope"))` days per decade. These are the changes that a gardener would notice. But most event dates, such as the last freeze in spring and the first 100°F day, have intervals that include zero. Their year-to-year variation is large, and a straight line through 43 dots has a wide band. For this reason, a ten-year median can show a big difference that the trend line does not confirm. We report both and do not call a change clear when the interval includes zero.
+
+The windows answer the second part of our question. Only Tucson has both a spring and a fall window, because Phoenix has a last freeze in only `r event_coverage$years_with_event[event_coverage$city == "Phoenix" & event_coverage$event == "Last freeze of winter"]` of its `r last_year - first_year + 1` years and Flagstaff never reaches 100°F. So we cannot compare the windows across three cities, and we compare the events instead. The first freeze has the same sign in Tucson (`r fmt(tr("Tucson", "First freeze of next winter", "slope"))`) and in Flagstaff (`r fmt(tr("Flagstaff", "First freeze of next winter", "slope"))`), so the fall change looks shared between the desert and the mountains. For the last freeze, the trends are `r fmt(tr("Tucson", "Last freeze of winter", "slope"))` in Tucson and `r fmt(tr("Flagstaff", "Last freeze of winter", "slope"))` in Flagstaff, with intervals `r fmt(tr("Tucson", "Last freeze of winter", "lo"))` to `r fmt(tr("Tucson", "Last freeze of winter", "hi"))` and `r fmt(tr("Flagstaff", "Last freeze of winter", "lo"))` to `r fmt(tr("Flagstaff", "Last freeze of winter", "hi"))`. In Tucson, the fall window changed by `r ln("Tucson", "Fall window", "change")` days and the spring window by `r ln("Tucson", "Spring window", "change")` days.
+
+The cutoff check shows that the conclusions depend a little on the definition. The heat-date trends and their intervals move when we change the hot-day cutoff, and the first-freeze trend changes when we use 28°F. The cutoffs are conventions, so we do not treat any single trend as a fixed number.
+
+## Limitations
+
+Three airport stations are not all of Arizona or every backyard. The 100°F and 32°F cutoffs are conventions. Flagstaff has missing readings, which we mark on the charts. The record ends on December 31, 2024, so the 2024-25 winter is incomplete and shows as not yet observed. A peer reviewer suggested that buildings may lengthen Phoenix's heat season. We cannot separate urban heat from regional climate with this data, so we describe the pattern and do not claim a cause. The trends describe what happened from 1982 to 2024. They are not forecasts.
+
+## Conclusion
+
+In Tucson, the average year went from `r cnt("Tucson", "early", "hot_days")` to `r cnt("Tucson", "recent", "hot_days")` hot days and from `r cnt("Tucson", "early", "freeze_nights")` to `r cnt("Tucson", "recent", "freeze_nights")` freeze nights between 1982-1991 and 2015-2024. The median freeze season is `r abs(ln("Tucson", "Freeze season", "change"))` days shorter. The first freeze moves by `r fmt(tr("Tucson", "First freeze of next winter", "slope"))` days per decade in Tucson and `r fmt(tr("Flagstaff", "First freeze of next winter", "slope"))` in Flagstaff. For `r nrow(tt) - nrow(clear)` of the `r nrow(tt)` event dates, the data cannot rule out no change. The windows can be measured only in Tucson, so our answer about the cities moving together is limited to the first freeze. We also built a Shiny dashboard (`dashboard/app.R`) and a generative-art skyline (`scripts/06_generative_art.R`) from the same event table, as extra work from the dashboard and generative art lectures. They are not part of this question.
+
+## Sources
+
+NOAA National Centers for Environmental Information. Global Historical Climatology Network - Daily (GHCN-Daily). <https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily>
+
+Menne, M. J., Durre, I., Vose, R. S., Gleason, B. E., and Houston, T. G. (2012). An overview of the Global Historical Climatology Network-Daily Database. *Journal of Atmospheric and Oceanic Technology*, 29, 897-910.
+
+University of Arizona Cooperative Extension. March Monthly Gardening Guide for Pima County. <https://extension.arizona.edu/publication/march-monthly-gardening-guide-pima-county>
+
+National Weather Service, Tucson. 100°+ occurrences for Tucson (yearly 100°F+ statistics). <https://www.weather.gov/twc/Tucson100syearly>
+
+National Weather Service. Glossary: Freeze. <https://forecast.weather.gov/glossary.php?word=FREEZE>
+
+Wilke, C. O., and Wiernik, B. M. ggtext: Improved Text Rendering Support for ggplot2. <https://wilkelab.org/ggtext/>
